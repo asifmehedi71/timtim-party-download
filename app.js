@@ -105,3 +105,35 @@ async function loadLatestRelease() {
 }
 
 loadLatestRelease();
+
+
+// TIMTIM PARTY welcome sound: browsers may block autoplay until visitor interacts.
+(function setupWelcomeSound() {
+  const welcomeAudio = new Audio("./Tim%20Tim%20Party%20Sound%20Weeb%20site.mp3");
+  welcomeAudio.preload = "auto";
+  welcomeAudio.volume = 0.85;
+  welcomeAudio.setAttribute("aria-label", "TIMTIM PARTY welcome sound");
+
+  const soundButton = document.createElement("button");
+  soundButton.type = "button";
+  soundButton.textContent = "🔊 Play welcome sound";
+  soundButton.className = "welcome-sound-button";
+  soundButton.setAttribute("aria-label", "Play TIMTIM PARTY welcome sound");
+  soundButton.hidden = true;
+  document.body.append(soundButton);
+
+  const playWelcome = async () => {
+    try {
+      welcomeAudio.currentTime = 0;
+      await welcomeAudio.play();
+      soundButton.hidden = true;
+    } catch (error) {
+      soundButton.hidden = false;
+    }
+  };
+
+  soundButton.addEventListener("click", playWelcome);
+  window.addEventListener("pageshow", () => {
+    playWelcome();
+  }, { once: true });
+})();
