@@ -108,28 +108,22 @@ async function loadLatestRelease() {
 loadLatestRelease();
 
 
-// Browser autoplay is commonly blocked; keep a visible user-initiated play control.
-(function setupWelcomeSound() {
-  const welcomeAudio = new Audio("./Tim%20Tim%20Party%20Sound%20Weeb%20site.mp3");
-  welcomeAudio.preload = "auto";
-  welcomeAudio.volume = 0.85;
-
-  const soundButton = document.createElement("button");
-  soundButton.type = "button";
-  soundButton.textContent = "🔊 Play welcome sound";
-  soundButton.className = "welcome-sound-button";
-  soundButton.setAttribute("aria-label", "Play TIMTIM PARTY welcome sound");
-  document.body.append(soundButton);
-
-  soundButton.addEventListener("click", async () => {
+// Welcome sound starts only after a visitor taps, as required by mobile browsers.
+(function () {
+  const button = document.getElementById("welcome-sound-button");
+  if (!button) return;
+  const audio = new Audio("./Tim%20Tim%20Party%20Sound%20Weeb%20site.mp3");
+  audio.preload = "auto";
+  audio.volume = 0.85;
+  button.addEventListener("click", async function () {
     try {
-      welcomeAudio.currentTime = 0;
-      await welcomeAudio.play();
-      soundButton.textContent = "🔊 TIMTIM PARTY sound playing";
-      soundButton.classList.add("is-playing");
+      audio.currentTime = 0;
+      await audio.play();
+      button.textContent = "🔊 TIMTIM PARTY sound playing";
+      button.classList.add("is-playing");
     } catch (error) {
-      soundButton.textContent = "Sound could not play — tap again";
-      console.error("TIMTIM welcome audio error:", error);
+      button.textContent = "Sound unavailable — tap again";
+      console.error("Welcome sound error:", error);
     }
   });
 })();
