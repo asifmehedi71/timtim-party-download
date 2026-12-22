@@ -6,19 +6,29 @@ Public landing page for the official TIMTIM PARTY Android APK.
 - Responsive dark navy / blue landing page
 - Reads the latest public GitHub Release from this repository
 - Shows release tag, publish date, release notes and APK asset size
-- Enables download only when a release contains an `.apk` asset
+- Enables download only when a release contains an APK asset
+- Footer owner link opens GitHub's authenticated Release creation page
 - No frontend secrets or third-party JavaScript dependencies
 
 ## Publish with GitHub Pages
-1. Open repository **Settings → Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select branch `main` and folder `/ (root)`, then Save.
-4. GitHub will provide the public Pages URL after deployment.
+1. Open repository Settings, then Pages.
+2. Choose Deploy from a branch.
+3. Select branch main and folder root, then Save.
+4. Public URL: https://asifmehedi71.github.io/timtim-party-download/
 
-## Publish a new APK
-Create a GitHub Release in this repository and attach the APK file as a release asset. The website automatically displays the latest published release.
+## Publish or update the APK (owner only)
+1. Sign in to GitHub using the account that has permission to write to this repository.
+2. Open the website and tap Owner: Manage APK at the bottom, or visit:
+   https://github.com/asifmehedi71/timtim-party-download/releases/new
+3. Enter a version tag such as v1.0.1 and a release title.
+4. Add the update notes.
+5. Attach the new APK file under Attach binaries.
+6. Publish the release. The public website automatically reads the latest published release and displays its APK.
 
-## Important security notes
-- Never put GitHub tokens, passwords, private keys, or admin credentials in this public repository.
-- This first version is a public download landing page only. A secure private admin upload panel requires a server-side authentication and upload workflow; it must not be implemented with a password hard-coded in browser JavaScript.
-- GitHub Releases are used for APK distribution because the APK is larger than the practical size limit for a GitHub Pages site file.
+Only repository users with appropriate write permission can publish a release. Other visitors cannot upload an APK through this link.
+
+## Security and hosting limits
+- GitHub Pages hosts the public website and GitHub Releases stores APK files.
+- The owner link uses GitHub's own sign-in and permission checks; it is not a custom password-based admin panel.
+- A custom upload dashboard needs a trusted server-side authentication and upload service. Never put GitHub tokens, passwords, private keys, or admin credentials in this public repository.
+- APK files should be attached to Releases, not committed to the Pages website repository.
