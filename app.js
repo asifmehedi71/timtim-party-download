@@ -13,18 +13,18 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
 function formatDate(value) {
   if (!value) return "";
-  return new Intl.DateTimeFormat("bn-BD", {
+  return new Intl.DateTimeFormat("en-US", {
     year: "numeric", month: "long", day: "numeric"
   }).format(new Date(value));
 }
 
 function showNoRelease() {
-  versionEl.textContent = "প্রথম APK রিলিজ শিগগিরই আসছে";
+  versionEl.textContent = "First APK release coming soon";
   dateEl.textContent = "";
-  statusEl.textContent = "এখনো কোনো APK প্রকাশ করা হয়নি। নতুন রিলিজ প্রকাশ হলে এই পেজ থেকেই ডাউনলোড করা যাবে।";
+  statusEl.textContent = "No APK has been published yet. Once the first release is available, you can download it directly from this page.";
   notesEl.replaceChildren();
   const message = document.createElement("p");
-  message.textContent = "প্রথম আপডেট প্রকাশের পর এখানে Version ও Update Notes দেখা যাবে।";
+  message.textContent = "Version details and update notes will appear here after the first release.";
   notesEl.append(message);
   downloadLabel.textContent = "APK শিগগিরই আসছে";
   downloadButton.classList.add("disabled");
@@ -33,12 +33,12 @@ function showNoRelease() {
 }
 
 function showError(message) {
-  versionEl.textContent = "TIMTIM PARTY — সর্বশেষ APK";
+  versionEl.textContent = "TIMTIM PARTY — Latest APK";
   dateEl.textContent = "Version 1.0.0";
-  statusEl.textContent = message + " তবে সরাসরি APK ডাউনলোড করা যাবে।";
+  statusEl.textContent = message + "  A direct APK download is still available.";
   notesEl.replaceChildren();
   const paragraph = document.createElement("p");
-  paragraph.textContent = "নতুন রিলিজ প্রকাশ হলে ওয়েবসাইটের ডাউনলোড লিংক আপডেট করতে হবে।";
+  paragraph.textContent = "The website download link should be updated when a new release is published.";
   notesEl.append(paragraph);
   downloadLabel.textContent = "Download APK";
   downloadButton.classList.remove("disabled");
@@ -55,11 +55,11 @@ async function loadLatestRelease() {
     });
 
     if (response.status === 403 || response.status === 429) {
-      showError("GitHub API-র অনুরোধের সীমা সাময়িকভাবে পূর্ণ হয়েছে। পরে আবার চেষ্টা করো।");
+      showError("The GitHub API rate limit has been reached. Please try again later.");
       return;
     }
     if (!response.ok) {
-      showError(`GitHub থেকে তথ্য পাওয়া যায়নি (HTTP ${response.status})।`);
+      showError(`Unable to retrieve release information from GitHub (HTTP ${response.status}).`);
       return;
     }
 
@@ -74,19 +74,19 @@ async function loadLatestRelease() {
       typeof asset.name === "string" && asset.name.toLowerCase().endsWith(".apk")
     );
 
-    versionEl.textContent = release.tag_name || "সর্বশেষ ভার্সন";
-    dateEl.textContent = release.published_at ? `প্রকাশিত: ${formatDate(release.published_at)}` : "";
+    versionEl.textContent = release.tag_name || "Latest version";
+    dateEl.textContent = release.published_at ? `Published: ${formatDate(release.published_at)}` : "";
 
     notesEl.replaceChildren();
     const heading = document.createElement("h3");
     heading.textContent = release.name || release.tag_name || "সর্বশেষ আপডেট";
     const body = document.createElement("p");
-    body.textContent = release.body || "এই রিলিজের জন্য কোনো আপডেট নোট দেওয়া হয়নি।";
+    body.textContent = release.body || "No update notes are available for this release.";
     notesEl.append(heading, body);
 
     if (!apk) {
       downloadLabel.textContent = "APK পাওয়া যায়নি";
-      statusEl.textContent = "সর্বশেষ রিলিজে APK ফাইল সংযুক্ত করা হয়নি।";
+      statusEl.textContent = "সর্বশেষ রিলিজে No APK file is attached to the latest release.";
       downloadButton.classList.add("disabled");
       downloadButton.href = "#";
       downloadButton.setAttribute("aria-disabled", "true");
@@ -98,10 +98,10 @@ async function loadLatestRelease() {
     downloadButton.removeAttribute("aria-disabled");
     downloadButton.setAttribute("download", apk.name);
     downloadLabel.textContent = "Download APK";
-    statusEl.textContent = `ফাইল: ${apk.name} • ${(apk.size / (1024 * 1024)).toFixed(1)} MB`;
+    statusEl.textContent = `File: ${apk.name} • ${(apk.size / (1024 * 1024)).toFixed(1)} MB`;
   } catch (error) {
     console.error("TIMTIM release lookup error:", error);
-    showError("GitHub-এর সঙ্গে সংযোগ করা যাচ্ছে না। নেটওয়ার্ক বা GitHub API সাময়িক সমস্যা হতে পারে।");
+    showError("Unable to connect to GitHub. Check your network or try again later.");
   }
 }
 
@@ -119,10 +119,10 @@ loadLatestRelease();
     try {
       audio.currentTime = 0;
       await audio.play();
-      button.textContent = "🔊 TIMTIM PARTY sound playing";
+      button.textContent = "TIMTIM PARTY sound is playing";
       button.classList.add("is-playing");
     } catch (error) {
-      button.textContent = "Sound unavailable — tap again";
+      button.textContent = "Sound unavailable — please try again";
       console.error("Welcome sound error:", error);
     }
   });
