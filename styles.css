@@ -2,3 +2,29 @@
 /* Visible welcome audio control; playback starts after visitor taps (browser policy). */
 .welcome-sound-button{position:fixed;right:16px;bottom:18px;z-index:50;border:1px solid #b68bff99;border-radius:999px;padding:12px 17px;background:linear-gradient(100deg,#24134c,#153e58);color:#fff;font:700 13px system-ui,sans-serif;box-shadow:0 8px 28px #0009;cursor:pointer}
 .welcome-sound-button.is-playing{border-color:#37e6bd;color:#8fffe0}
+
+
+/* TIMTIM PARTY app-inspired home preview */
+.hero{grid-template-columns:1fr 1fr;gap:42px;min-height:610px}
+.hero-art{height:auto;min-height:520px;display:grid;place-items:center}
+.app-preview{width:min(100%,390px);padding:16px;border:1px solid #9d6cff66;border-radius:30px;background:linear-gradient(155deg,#21154b,#0c1630 72%);box-shadow:0 25px 75px #000b,0 0 45px #743cff30;transform:rotate(1deg)}
+.preview-top{display:flex;align-items:center;gap:10px;padding:4px 2px 14px}
+.preview-top img{width:42px;height:42px;object-fit:cover;border-radius:13px}
+.preview-top div{display:grid;line-height:1.25;flex:1}
+.preview-top b{font-size:13px;letter-spacing:.06em}
+.preview-top small{font-size:8px;color:#aaa0ce;letter-spacing:.13em;margin-top:4px}
+.online-dot{width:9px;height:9px;background:#35e7b5;border-radius:50%;box-shadow:0 0 12px #35e7b5}
+.preview-banner{width:100%;height:145px;object-fit:cover;border-radius:17px;border:1px solid #a77aff40}
+.preview-heading{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:900;margin:17px 2px 10px}
+.preview-heading span{font-size:10px;color:#55dced;font-weight:700}
+.room-preview-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.room-tile{min-height:90px;padding:12px;border:1px solid #9b75ef38;border-radius:15px;background:linear-gradient(145deg,#2a1d55,#141b39);display:grid;gap:3px}
+.room-tile>span{font-size:20px}
+.room-tile b{font-size:11px}
+.room-tile small{font-size:9px;color:#aaa1c8}
+.preview-nav{display:flex;justify-content:space-around;margin:15px -2px -3px;padding-top:12px;border-top:1px solid #ffffff1c}
+.preview-nav span{display:grid;justify-items:center;gap:3px;font-size:17px;color:#cbb9ff}
+.preview-nav small{font-size:8px;color:#a69bbf}
+.brand-logo,.app-icon{object-fit:contain;background:#fff}
+.hero-logo{display:none}
+@media(max-width:760px){.hero{grid-template-columns:1fr;gap:4px}.hero-art{min-height:unset;padding:20px 0 38px}.app-preview{width:min(100%,370px);transform:none}.preview-banner{height:125px}}
