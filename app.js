@@ -33,17 +33,18 @@ function showNoRelease() {
 }
 
 function showError(message) {
-  versionEl.textContent = "রিলিজ তথ্য সাময়িকভাবে পাওয়া যাচ্ছে না";
-  dateEl.textContent = "";
-  statusEl.textContent = message;
+  versionEl.textContent = "TIMTIM PARTY — সর্বশেষ APK";
+  dateEl.textContent = "Version 1.0.0";
+  statusEl.textContent = message + " তবে সরাসরি APK ডাউনলোড করা যাবে।";
   notesEl.replaceChildren();
   const paragraph = document.createElement("p");
-  paragraph.textContent = "কিছুক্ষণ পর আবার চেষ্টা করো।";
+  paragraph.textContent = "নতুন রিলিজ প্রকাশ হলে ওয়েবসাইটের ডাউনলোড লিংক আপডেট করতে হবে।";
   notesEl.append(paragraph);
-  downloadLabel.textContent = "আবার চেষ্টা করো";
-  downloadButton.classList.add("disabled");
-  downloadButton.href = "#";
-  downloadButton.setAttribute("aria-disabled", "true");
+  downloadLabel.textContent = "Download APK";
+  downloadButton.classList.remove("disabled");
+  downloadButton.href = "https://github.com/asifmehedi71/timtim-party-download/releases/latest/download/TIMTIM_PARTY_DEBUG_APK.1.apk";
+  downloadButton.removeAttribute("aria-disabled");
+  downloadButton.setAttribute("download", "TIMTIM_PARTY_DEBUG_APK.1.apk");
 }
 
 async function loadLatestRelease() {
