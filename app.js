@@ -26,7 +26,7 @@ function showNoRelease() {
   const message = document.createElement("p");
   message.textContent = "Version details and update notes will appear here after the first release.";
   notesEl.append(message);
-  downloadLabel.textContent = "APK শিগগিরই আসছে";
+  downloadLabel.textContent = "APK Coming Soon";
   downloadButton.classList.add("disabled");
   downloadButton.href = "#";
   downloadButton.setAttribute("aria-disabled", "true");
@@ -79,14 +79,14 @@ async function loadLatestRelease() {
 
     notesEl.replaceChildren();
     const heading = document.createElement("h3");
-    heading.textContent = release.name || release.tag_name || "সর্বশেষ আপডেট";
+    heading.textContent = release.name || release.tag_name || "Latest Update";
     const body = document.createElement("p");
     body.textContent = release.body || "No update notes are available for this release.";
     notesEl.append(heading, body);
 
     if (!apk) {
-      downloadLabel.textContent = "APK পাওয়া যায়নি";
-      statusEl.textContent = "সর্বশেষ রিলিজে No APK file is attached to the latest release.";
+      downloadLabel.textContent = "APK Not Available";
+      statusEl.textContent = "The latest release does not include an APK file.";
       downloadButton.classList.add("disabled");
       downloadButton.href = "#";
       downloadButton.setAttribute("aria-disabled", "true");
