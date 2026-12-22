@@ -1,6 +1,6 @@
 const OWNER = "asifmehedi71";
 const REPOSITORY = "timtim-party-download";
-const RELEASES_API = `https://api.github.com/repos/${OWNER}/${REPOSITORY}/releases/latest`;
+const RELEASES_API = `https://api.github.com/repos/${OWNER}/${REPOSITORY}/releases?per_page=10`;
 
 const versionEl = document.getElementById("version");
 const dateEl = document.getElementById("release-date");
@@ -13,14 +13,37 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
 function formatDate(value) {
   if (!value) return "";
-  return new Intl.DateTimeFormat("bn-BD", { year: "numeric", month: "long", day: "numeric" }).format(new Date(value));
+  return new Intl.DateTimeFormat("bn-BD", {
+    year: "numeric", month: "long", day: "numeric"
+  }).format(new Date(value));
 }
 
 function showNoRelease() {
   versionEl.textContent = "প্রথম APK রিলিজ শিগগিরই আসছে";
+  dateEl.textContent = "";
   statusEl.textContent = "এখনো কোনো APK প্রকাশ করা হয়নি। নতুন রিলিজ প্রকাশ হলে এই পেজ থেকেই ডাউনলোড করা যাবে।";
-  notesEl.innerHTML = "<p>প্রথম আপডেট প্রকাশের পর এখানে Version ও Update Notes দেখা যাবে।</p>";
+  notesEl.replaceChildren();
+  const message = document.createElement("p");
+  message.textContent = "প্রথম আপডেট প্রকাশের পর এখানে Version ও Update Notes দেখা যাবে।";
+  notesEl.append(message);
   downloadLabel.textContent = "APK শিগগিরই আসছে";
+  downloadButton.classList.add("disabled");
+  downloadButton.href = "#";
+  downloadButton.setAttribute("aria-disabled", "true");
+}
+
+function showError(message) {
+  versionEl.textContent = "রিলিজ তথ্য সাময়িকভাবে পাওয়া যাচ্ছে না";
+  dateEl.textContent = "";
+  statusEl.textContent = message;
+  notesEl.replaceChildren();
+  const paragraph = document.createElement("p");
+  paragraph.textContent = "কিছুক্ষণ পর আবার চেষ্টা করো।";
+  notesEl.append(paragraph);
+  downloadLabel.textContent = "আবার চেষ্টা করো";
+  downloadButton.classList.add("disabled");
+  downloadButton.href = "#";
+  downloadButton.setAttribute("aria-disabled", "true");
 }
 
 async function loadLatestRelease() {
@@ -29,13 +52,30 @@ async function loadLatestRelease() {
       headers: { Accept: "application/vnd.github+json" },
       cache: "no-store"
     });
-    if (response.status === 404) return showNoRelease();
-    if (!response.ok) throw new Error(`Release lookup failed: ${response.status}`);
 
-    const release = await response.json();
-    const apk = (release.assets || []).find(asset => asset.name.toLowerCase().endsWith(".apk"));
+    if (response.status === 403 || response.status === 429) {
+      showError("GitHub API-র অনুরোধের সীমা সাময়িকভাবে পূর্ণ হয়েছে। পরে আবার চেষ্টা করো।");
+      return;
+    }
+    if (!response.ok) {
+      showError(`GitHub থেকে তথ্য পাওয়া যায়নি (HTTP ${response.status})।`);
+      return;
+    }
+
+    const releases = await response.json();
+    if (!Array.isArray(releases) || releases.length === 0) {
+      showNoRelease();
+      return;
+    }
+
+    const release = releases.find(item => !item.draft && !item.prerelease) || releases[0];
+    const apk = (release.assets || []).find(asset =>
+      typeof asset.name === "string" && asset.name.toLowerCase().endsWith(".apk")
+    );
+
     versionEl.textContent = release.tag_name || "সর্বশেষ ভার্সন";
     dateEl.textContent = release.published_at ? `প্রকাশিত: ${formatDate(release.published_at)}` : "";
+
     notesEl.replaceChildren();
     const heading = document.createElement("h3");
     heading.textContent = release.name || release.tag_name || "সর্বশেষ আপডেট";
@@ -46,6 +86,9 @@ async function loadLatestRelease() {
     if (!apk) {
       downloadLabel.textContent = "APK পাওয়া যায়নি";
       statusEl.textContent = "সর্বশেষ রিলিজে APK ফাইল সংযুক্ত করা হয়নি।";
+      downloadButton.classList.add("disabled");
+      downloadButton.href = "#";
+      downloadButton.setAttribute("aria-disabled", "true");
       return;
     }
 
@@ -56,11 +99,8 @@ async function loadLatestRelease() {
     downloadLabel.textContent = "Download APK";
     statusEl.textContent = `ফাইল: ${apk.name} • ${(apk.size / (1024 * 1024)).toFixed(1)} MB`;
   } catch (error) {
-    versionEl.textContent = "রিলিজ তথ্য এখন পাওয়া যাচ্ছে না";
-    downloadLabel.textContent = "আবার চেষ্টা করো";
-    statusEl.textContent = "ইন্টারনেট সংযোগ পরীক্ষা করে কিছুক্ষণ পর আবার চেষ্টা করো।";
-    notesEl.textContent = "সর্বশেষ আপডেটের তথ্য লোড করা যায়নি।";
-    console.error(error);
+    console.error("TIMTIM release lookup error:", error);
+    showError("GitHub-এর সঙ্গে সংযোগ করা যাচ্ছে না। নেটওয়ার্ক বা GitHub API সাময়িক সমস্যা হতে পারে।");
   }
 }
 
